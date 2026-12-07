@@ -10,7 +10,7 @@
     # _store_approle_config_in_consul: false                        # Boolean (default=true); If true, the app role config will be stored in Consul
 
 - name: "VAULT_CLIENT | Assert conditional inputs | create_approle.yml"
-  when: (_store_approle_config_in_consul|default(true))
+  when: (_store_approle_config_in_consul | default(true) | bool)
   ansible.builtin.assert:
     that:
       - (_consul_token is defined) and (_consul_token|length > 0)    # Token to authenticate with Consul
@@ -56,7 +56,7 @@
     secret_id: "{{ request_secret_id.json.data.secret_id }}"
 
 - name: "VAULT_CLIENT | Store config for app role '{{ _approle_name }}' in Consul"
-  when: (_store_approle_config_in_consul|default(true))
+  when: (_store_approle_config_in_consul | default(true) | bool)
   ansible.builtin.include_role:
     name: eclipse-slm.consul_client
     tasks_from: create_or_add_config
