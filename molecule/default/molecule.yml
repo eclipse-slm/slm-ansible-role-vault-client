@@ -10,7 +10,7 @@ dependency:
 
 platforms:
   - name: molecule-vault
-    image: "hashicorp/vault:1.21.2"
+    image: "hashicorp/vault:2.2.2"
     command: vault server -dev -dev-root-token-id=myroot -dev-listen-address=0.0.0.0:8200
     ports:
       - "8200:8200"
