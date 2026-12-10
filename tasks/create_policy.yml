@@ -8,7 +8,20 @@
       - (_policy_content is defined) and (_policy_content|length > 0)
     fail_msg: "Variable must be defined and not empty"
 
+- name: "VAULT_CLIENT | Get policy '{{ _policy_name }}'"
+  ansible.builtin.uri:
+    url: "{{ vault.url.internal }}/v1/sys/policy/{{ _policy_name }}"
+    validate_certs: false
+    method: GET
+    headers:
+      X-Vault-Token: "{{ _vault_token }}"
+    status_code: 200, 404
+  register: output_get_policy
+  changed_when: false
+
+# POST sys/policy creates or replaces the policy: write it only if it is missing or its rules differ
 - name: "VAULT_CLIENT | Create policy '{{ _policy_name }}'"
+  when: (output_get_policy.status == 404) or (output_get_policy.json.rules != _policy_content)
   ansible.builtin.uri:
     url: "{{ vault.url.internal }}/v1/sys/policy/{{ _policy_name }}"
     validate_certs: false
@@ -18,6 +31,6 @@
     body_format: json
     body:
       policy: "{{ _policy_content }}"
-    status_code: 204, 400 # 400 means policy at path exists already
+    status_code: 204
   register: output_create_policy
   changed_when: output_create_policy.status == 204
