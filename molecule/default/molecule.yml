@@ -9,9 +9,10 @@ dependency:
     requirements-file: requirements.yml
 
 platforms:
+  # SLM deploys OpenBao (the open-source fork of Vault, same API) as its "vault": test against the same image in dev mode
   - name: molecule-vault
-    image: "hashicorp/vault:2.2.2"
-    command: vault server -dev -dev-root-token-id=myroot -dev-listen-address=0.0.0.0:8200
+    image: "ghcr.io/eclipse-slm/slm-stack/openbao:2.7.3"
+    command: bao server -dev -dev-root-token-id=myroot -dev-listen-address=0.0.0.0:8200
     ports:
       - "8200:8200"
 
