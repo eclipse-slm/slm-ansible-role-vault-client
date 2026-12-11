@@ -48,9 +48,10 @@
       X-Vault-Token: "{{ _vault_token }}"
     status_code: 200, 204
   register: request_secret_id
-  no_log: false
+  no_log: "{{ not (slm_log_secrets | default(false) | bool) }}"
 
 - name: "VAULT_CLIENT | Set fact for role id and secret id of app role '{{ _approle_name }}'"
+  no_log: "{{ not (slm_log_secrets | default(false) | bool) }}"
   ansible.builtin.set_fact:
     role_id: "{{ _approle_name }}"
     secret_id: "{{ request_secret_id.json.data.secret_id }}"
@@ -70,6 +71,7 @@
 
 ### Outputs
 - name: "VAULT_CLIENT | Set facts for outputs"
+  no_log: "{{ not (slm_log_secrets | default(false) | bool) }}"
   ansible.builtin.set_fact:
     vault_approle_role_id: "{{ role_id }}"        # Role id of the created app role
     vault_approle_secret_id: "{{ secret_id }}"    # Secret id of the created app role

@@ -11,6 +11,7 @@
     # - _ttl=43000h         # The time-to-live (TTL) for the certificate. Default is 43000h (5 years).
 
 - name: "VAULT_CLIENT | Request Certificate"
+  no_log: "{{ not (slm_log_secrets | default(false) | bool) }}"
   ansible.builtin.uri:
     url: "{{ vault.url.internal }}/v1/{{ _pki }}/issue/{{ _pki_role }}"
     validate_certs: false
@@ -25,6 +26,7 @@
   register: vault_certificate
 
 - name: "VAULT_CLIENT | Set outputs | ca/request_ca.yml"
+  no_log: "{{ not (slm_log_secrets | default(false) | bool) }}"
   ansible.builtin.set_fact:
     certificates:
       certificate: "{{ vault_certificate.json.data.certificate }}"

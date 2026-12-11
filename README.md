@@ -36,3 +36,9 @@ Author Information
 ------------------
 
 An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+
+## Secrets in the output
+
+Tasks that handle passwords, tokens, client secrets or configs read from Consul run with `no_log`, because the
+installer log is shown in the installer UI. For debugging, run with `-e slm_log_secrets=true` to see their output;
+never share such a log.
